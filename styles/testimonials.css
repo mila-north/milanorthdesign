@@ -1,0 +1,287 @@
+/* ==========================================================================
+   Testimonials Page Styles (Extends styles/index1.css)
+   ========================================================================== */
+
+/* ==========================================================================
+   Page Header
+   ========================================================================== */
+.testimonials-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.75rem;
+  margin-bottom: 3.25rem;
+}
+
+.page-heading {
+  font-size: 3rem;
+  font-weight: 800;
+  line-height: 1.15;
+  color: #ffffff;
+  letter-spacing: -0.6px;
+}
+
+.page-subtitle {
+  font-size: 1.2rem;
+  line-height: 1.6;
+  color: #cbd5e1;
+  max-width: 640px;
+}
+
+/* ==========================================================================
+   Horizontal Scroll Carousel (3 Cards Desktop / 1 Card Mobile)
+   ========================================================================== */
+.carousel-section {
+  position: relative;
+  width: 100%;
+  padding: 0 3.5rem;
+  display: flex;
+  align-items: center;
+}
+
+.carousel-track {
+  display: flex;
+  gap: 1.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding: 0.75rem 0.25rem 1.25rem 0.25rem;
+  width: 100%;
+}
+
+.carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel-track:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 6px;
+  border-radius: 18px;
+}
+
+/* Portrait Card Box: 540 x 775 Ratio, 3 visible per row on Desktop */
+.testimonial-card {
+  flex: 0 0 calc((100% - 3rem) / 3);
+  aspect-ratio: 540 / 775;
+  scroll-snap-align: start;
+  background: rgba(6, 18, 43, 0.75);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1.5px solid rgba(255, 255, 255, 0.2);
+  border-radius: 18px;
+  padding: 2rem 1.65rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.testimonial-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(59, 130, 246, 0.65);
+  box-shadow: 0 18px 38px rgba(59, 130, 246, 0.25);
+}
+
+/* Subtle Category Tag at Top */
+.category-pill {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: #93c5fd;
+  background: rgba(59, 130, 246, 0.14);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+}
+
+/* Quote Typography & Reference-Style Inline Highlight */
+.testimonial-quote {
+  font-size: 0.98rem;
+  line-height: 1.62;
+  color: #f1f5f9;
+  font-weight: 400;
+  margin: auto 0;
+  padding: 1rem 0;
+}
+
+.quote-highlight {
+  background-color: rgba(59, 130, 246, 0.32);
+  color: #ffffff;
+  font-weight: 500;
+  padding: 1px 6px;
+  border-radius: 4px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* Client Avatar / Initials & Attribution */
+.client-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.client-initials,
+.client-avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  margin-bottom: 0.4rem;
+  border: 1.5px solid rgba(96, 165, 250, 0.5);
+}
+
+.client-initials {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.35), rgba(30, 64, 175, 0.55));
+  color: #ffffff;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.5px;
+}
+
+.client-avatar {
+  object-fit: cover;
+}
+
+.client-name {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.client-role {
+  font-size: 0.85rem;
+  color: #94a3b8;
+  line-height: 1.35;
+}
+
+/* ==========================================================================
+   Circular Navigation Arrows
+   ========================================================================== */
+.carousel-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  background: rgba(6, 18, 43, 0.9);
+  color: #ffffff;
+  font-size: 1.15rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.25s ease;
+  z-index: 10;
+  backdrop-filter: blur(6px);
+}
+
+.carousel-arrow:hover:not(:disabled),
+.carousel-arrow:focus-visible:not(:disabled) {
+  background: rgba(59, 130, 246, 0.25);
+  border-color: #60a5fa;
+  box-shadow: 0 0 16px rgba(59, 130, 246, 0.45);
+  outline: none;
+}
+
+.carousel-arrow:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.prev-arrow {
+  left: 0;
+}
+
+.next-arrow {
+  right: 0;
+}
+
+/* ==========================================================================
+   Pagination Dots
+   ========================================================================== */
+.carousel-dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 1.5rem;
+}
+
+.carousel-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.25);
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.25s ease;
+}
+
+.carousel-dot.active {
+  width: 24px;
+  border-radius: 999px;
+  background: #60a5fa;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+
+/* Tablet Landscape: 2 Cards Visible */
+@media (max-width: 1100px) {
+  .testimonial-card {
+    flex: 0 0 calc((100% - 1.5rem) / 2);
+    aspect-ratio: auto;
+    min-height: 460px;
+  }
+}
+
+/* Mobile View: 1 Full Box Visible */
+@media (max-width: 768px) {
+  .testimonials-header {
+    margin-bottom: 2.25rem;
+  }
+
+  .page-heading {
+    font-size: 2.15rem;
+  }
+
+  .page-subtitle {
+    font-size: 1.05rem;
+  }
+
+  .carousel-section {
+    padding: 0;
+  }
+
+  .testimonial-card {
+    flex: 0 0 100%;
+    aspect-ratio: auto;
+    min-height: 420px;
+    padding: 1.85rem 1.35rem;
+  }
+
+  .testimonial-quote {
+    font-size: 1rem;
+  }
+
+  .carousel-arrow {
+    display: none;
+  }
+}

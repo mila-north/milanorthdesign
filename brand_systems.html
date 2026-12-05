@@ -19,58 +19,126 @@
 
     <section class="cards-row">
 
-      <article class="project-card-wrapper">
-        <div class="project-card" onclick="toggleDropdown('bethesdaDropdown')">
-          <div class="card-bg" style="background-image: url('images/bg.icon.png');"></div>
-          <div class="card-overlay"></div>
-          <div class="card-content">
-            <h2 class="brand-title">Bethesda Green</h2>
-          </div>
+      <!-- Card 1: Bethesda Green -->
+      <article class="project-card" onclick="toggleCardOverlay(this)" role="button" tabindex="0" aria-expanded="false">
+        <div class="card-bg" style="background-image: url('images/bg1.png');"></div>
+        <div class="card-overlay"></div>
+
+        <div class="card-content">
+          <h2 class="brand-title">Bethesda Green</h2>
         </div>
-        <div class="profile-dropdown" id="bethesdaDropdown">
-          <a href="green.html" class="sub-button">Rebrand</a>
+
+        <div class="card-projects-overlay" onclick="event.stopPropagation()">
+          <div class="overlay-header">
+            <span class="overlay-brand-name">Bethesda Green</span>
+            <button type="button" class="close-overlay-btn" aria-label="Close projects" onclick="closeCardOverlay(this)">&times;</button>
+          </div>
+          <div class="overlay-links">
+            <a href="green.html" class="sub-button">Rebrand</a>
+          </div>
         </div>
       </article>
 
-      <article class="project-card-wrapper">
-        <div class="project-card" onclick="toggleDropdown('yamasakiDropdown')">
-          <div class="card-bg" style="background-image: url('images/ya.icon.png');"></div>
-          <div class="card-overlay"></div>
-          <div class="card-content">
-            <h2 class="brand-title">Yamasaki Academy</h2>
-          </div>
+      <!-- Card 2: Green Aura -->
+      <article class="project-card" onclick="toggleCardOverlay(this)" role="button" tabindex="0" aria-expanded="false">
+        <div class="card-bg" style="background-image: url('images/green_aura1.png');"></div>
+        <div class="card-overlay"></div>
+
+        <div class="card-content">
+          <h2 class="brand-title">Green Aura</h2>
         </div>
-        <div class="profile-dropdown" id="yamasakiDropdown">
-          <a href="70_annive.html" class="sub-button">70 Anniversary</a>
-          <a href="pan26kit.html" class="sub-button">PAN kids</a>
-          <a style="display: none;" href="30th Anniversary.html" class="sub-button">30 Anniversary</a>
-          <a style="display: none;" href="Rash-guards.html" class="sub-button">Rash Guards</a>
+
+        <div class="card-projects-overlay" onclick="event.stopPropagation()">
+          <div class="overlay-header">
+            <span class="overlay-brand-name">Green Aura</span>
+            <button type="button" class="close-overlay-btn" aria-label="Close projects" onclick="closeCardOverlay(this)">&times;</button>
+          </div>
+          <div class="overlay-links">
+            <a href="green_aura.html" class="sub-button">Brand/UI/UX Design</a>
+          </div>
         </div>
       </article>
 
-      <article class="project-card-wrapper">
-        <div class="project-card" onclick="toggleDropdown('ariadneDropdown')">
-          <div class="card-bg" style="background-image: url('images/ariadne.icon.png');"></div>
-          <div class="card-overlay"></div>
-          <div class="card-content">
-            <h2 class="brand-title">Ariadne</h2>
-          </div>
+      <!-- Card 3: Ariadne -->
+      <article class="project-card" onclick="toggleCardOverlay(this)" role="button" tabindex="0" aria-expanded="false">
+        <div class="card-bg" style="background-image: url('images/ariadne1.png');"></div>
+        <div class="card-overlay"></div>
+
+        <div class="card-content">
+          <h2 class="brand-title">Ariadne</h2>
         </div>
-        <div class="profile-dropdown" id="ariadneDropdown">
-          <a href="ariadne.html" class="sub-button">Bio - Tech Identity</a>
+
+        <div class="card-projects-overlay" onclick="event.stopPropagation()">
+          <div class="overlay-header">
+            <span class="overlay-brand-name">Ariadne</span>
+            <button type="button" class="close-overlay-btn" aria-label="Close projects" onclick="closeCardOverlay(this)">&times;</button>
+          </div>
+          <div class="overlay-links">
+            <a href="ariadne.html" class="sub-button">Bio - Tech Identity</a>
+          </div>
         </div>
       </article>
 
-      <article class="project-card-wrapper">
-        <div class="project-card" onclick="toggleDropdown('tildenDropdown')">
-          <div class="card-bg" style="background-image: url('images/tw.icon.png');"></div>
-          <div class="card-overlay"></div>
-          <div class="card-content">
-            <h2 class="brand-title">Tilden Woods</h2>
+      <!-- Card 4: Dance Studio -->
+      <article class="project-card" onclick="toggleCardOverlay(this)" role="button" tabindex="0" aria-expanded="false">
+        <div class="card-bg" style="background-image: url('images/rdance_bu.png');"></div>
+        <div class="card-overlay"></div>
+
+        <div class="card-content">
+          <h2 class="brand-title">Dance Studio</h2>
+        </div>
+
+        <div class="card-projects-overlay" onclick="event.stopPropagation()">
+          <div class="overlay-header">
+            <span class="overlay-brand-name">Dance Studio</span>
+            <button type="button" class="close-overlay-btn" aria-label="Close projects" onclick="closeCardOverlay(this)">&times;</button>
+          </div>
+          <div class="overlay-links">
+            <a href="be_you.html" class="sub-button">Brand Identity</a>
           </div>
         </div>
-        <div class="profile-dropdown" id="tildenDropdown">
-          <a href="tilden_woods.html" class="sub-button">Swim Team</a>
+      </article>
+
+      <!-- Card 5: Tilden Woods -->
+      <article class="project-card" onclick="toggleCardOverlay(this)" role="button" tabindex="0" aria-expanded="false">
+        <div class="card-bg" style="background-image: url('images/tilden_woods1.png');"></div>
+        <div class="card-overlay"></div>
+
+        <div class="card-content">
+          <h2 class="brand-title">Tilden Woods</h2>
+        </div>
+
+        <div class="card-projects-overlay" onclick="event.stopPropagation()">
+          <div class="overlay-header">
+            <span class="overlay-brand-name">Tilden Woods</span>
+            <button type="button" class="close-overlay-btn" aria-label="Close projects" onclick="closeCardOverlay(this)">&times;</button>
+          </div>
+          <div class="overlay-links">
+            <a href="tilden_woods.html" class="sub-button">Swim Team</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 6: Yamasaki Academy Jiu-jitsu -->
+      <article class="project-card" onclick="toggleCardOverlay(this)" role="button" tabindex="0" aria-expanded="false">
+        <div class="card-bg" style="background-image: url('images/ya1.png');"></div>
+        <div class="card-overlay"></div>
+
+        <div class="card-content">
+          <h2 class="brand-title">Yamasaki Academy</h2>
+        </div>
+
+        <div class="card-projects-overlay" onclick="event.stopPropagation()">
+          <div class="overlay-header">
+            <span class="overlay-brand-name">Yamasaki Academy Jiu-jitsu</span>
+            <button type="button" class="close-overlay-btn" aria-label="Close projects" onclick="closeCardOverlay(this)">&times;</button>
+          </div>
+          <div class="overlay-links">
+            <a href="70_annive.html" class="sub-button">70 Anniversary</a>
+            <a href="pan26kit.html" class="sub-button">PAN kids</a>
+            <a style="display: none;" href="30th Anniversary.html" class="sub-button">30 Anniversary</a>
+            <a style="display: none;" href="Rash-guards.html" class="sub-button">Rash Guards</a>
+          </div>
         </div>
       </article>
 
@@ -78,20 +146,56 @@
   </main>
 
   <script>
-    function toggleDropdown(dropdownId) {
-      const targetDropdown = document.getElementById(dropdownId);
-      const allDropdowns = document.querySelectorAll('.profile-dropdown');
+    function toggleCardOverlay(clickedCard) {
+      const allCards = document.querySelectorAll('.project-card');
+      const isAlreadyOpen = clickedCard.classList.contains('is-open');
 
-      // Close all other open dropdowns first
-      allDropdowns.forEach(dropdown => {
-        if (dropdown.id !== dropdownId) {
-          dropdown.classList.remove('is-active');
-        }
+      allCards.forEach(card => {
+        card.classList.remove('is-open');
+        card.setAttribute('aria-expanded', 'false');
       });
 
-      // Toggle active class on clicked card dropdown
-      targetDropdown.classList.toggle('is-active');
+      if (!isAlreadyOpen) {
+        clickedCard.classList.add('is-open');
+        clickedCard.setAttribute('aria-expanded', 'true');
+      }
     }
+
+    function closeCardOverlay(closeBtn) {
+      const card = closeBtn.closest('.project-card');
+      card.classList.remove('is-open');
+      card.setAttribute('aria-expanded', 'false');
+    }
+
+    // Keyboard support (Enter / Space) for focused cards
+    document.querySelectorAll('.project-card').forEach(card => {
+      card.addEventListener('keydown', (event) => {
+        if (event.target === card && (event.key === 'Enter' || event.key === ' ')) {
+          event.preventDefault();
+          toggleCardOverlay(card);
+        }
+      });
+    });
+
+    // Close open overlay when clicking outside
+    document.addEventListener('click', (event) => {
+      if (!event.target.closest('.project-card')) {
+        document.querySelectorAll('.project-card.is-open').forEach(card => {
+          card.classList.remove('is-open');
+          card.setAttribute('aria-expanded', 'false');
+        });
+      }
+    });
+
+    // Close open overlay on Escape key
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        document.querySelectorAll('.project-card.is-open').forEach(card => {
+          card.classList.remove('is-open');
+          card.setAttribute('aria-expanded', 'false');
+        });
+      }
+    });
   </script>
 
 </body>

@@ -3,17 +3,25 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MilaNorthDesign - Brand & Visual Design</title>
+  <meta name="description" content="Mila North - Brand & Visual Designer specializing in research-driven branding, visual storytelling, and digital experiences.">
+  <title>Mila North — Brand &amp; Visual Designer</title>
+  
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  
   <link rel="stylesheet" href="styles/index.css">
 </head>
 <body>
 
+  <!-- Top Navigation -->
   <header class="navbar">
-    <a href="" class="logo-btn">
+    <a href="index.html" class="logo-btn" aria-label="MilaNorthDesign Home">
       <img src="images/my_logo.png" alt="MilaNorthDesign Logo" class="logo-img">
     </a>
 
-    <button class="hamburger" id="hamburger-btn" aria-label="Toggle navigation">
+    <button type="button" class="hamburger" id="hamburger-btn" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navMenu">
       <span class="bar"></span>
       <span class="bar"></span>
       <span class="bar"></span>
@@ -21,69 +29,178 @@
     </button>
 
     <div class="nav-container">
-      <nav class="nav-menu" id="navMenu">
-        <a href="about_me.html" class="nav-btn">About me</a>
+      <nav class="nav-menu" id="navMenu" aria-label="Primary Navigation">
         <a href="design_approach.html" class="nav-btn">Design Approach</a>
-        <button type="button" class="nav-btn contact-btn" id="contactBtn">Contacts</button>
-      </nav>
+        <a href="testimonials.html" class="nav-btn">Testimonials</a>
+        
+        <div class="nav-contact-group">
+          <button type="button" class="nav-btn contact-nav-btn" id="navContactBtn" aria-expanded="false" aria-controls="profileDropdown">
+            Contacts
+          </button>
 
-      <div class="profile-dropdown" id="profileDropdown">
-        <span class="email-text">milanorth.info@gmail.com</span>
-      </div>
+          <div class="profile-dropdown" id="profileDropdown">
+            <a href="mailto:milanorth.info@gmail.com" class="email-text">milanorth.info@gmail.com</a>
+          </div>
+        </div>
+      </nav>
     </div>
   </header>
 
-  <main class="hero-container">
-    <h1 class="hero-title">Brand & Visual Design</h1>
+  <main class="main-container">
 
-    <section class="cards-grid">
-      
-      <a href="healthcare_ai.html" class="card">
-        <div class="card-bg" style="background-image: url('images/ai.png');"></div>
-        <div class="card-overlay"></div>
-        <h2 class="card-title">Healthcare & AI</h2>
-      </a>
+    <!-- About Me Hero & Bio Section -->
+    <section class="about-wrapper" aria-labelledby="main-heading">
+      <div class="hero-section">
+        <div class="portrait-card">
+          <img 
+            src="images/me_icon.png" 
+            alt="Portrait of Mila North, Brand & Visual Designer" 
+            class="portrait-img"
+            loading="eager"
+          >
+        </div>
 
-      <a href="brand_systems.html" class="card">
-        <div class="card-bg" style="background-image: url('images/tee.png');"></div>
-        <div class="card-overlay"></div>
-        <h2 class="card-title">Brand Systems</h2>
-      </a>
+        <div class="hero-details">
+          <span class="eyebrow-name">Mila North</span>
+          <h1 class="main-heading" id="main-heading">Brand &amp; Visual Designer</h1>
+          
+          <p class="tagline">
+            Research-driven <span class="highlight">branding</span>, visual <span class="highlight">storytelling</span>, &amp; <span class="highlight">digital</span> experiences
+          </p>
 
-      <a href="apparel_more.html" class="card">
-        <div class="card-bg" style="background-image: url('images/backpack.png');"></div>
-        <div class="card-overlay"></div>
-        <h2 class="card-title">Apparel & More</h2>
-      </a>
+          <div class="background-info">
+            <p><strong class="highlight-blue">Background:</strong> Fine Arts School (Moscow, Russia)</p>
+            <p class="indent-text">Master's in Psychology</p>
+          </div>
+        </div>
+      </div>
 
+      <div class="bio-section">
+        <p class="bio-paragraph">
+          An optimist, dreamer, &amp; runner. I guide the design process from 
+          strategy to polished detail, crafting valuable experiences across physical or digital products.
+        </p>
+
+        <p class="bio-paragraph">
+          I tailor design to your brand's core values, using color, visual storytelling, and motion to bring ideas 
+          to life &mdash; <em>because motion is life.</em>
+        </p>
+
+        <div class="beyond-design">
+          <p><strong class="highlight-blue">Beyond design:</strong></p>
+          <p>
+            Painting &amp; motion storytelling (featured in 
+            <a href="painting_display.html" class="inline-text-link">Apparel &amp; More</a>)
+          </p>
+        </div>
+      </div>
     </section>
+
+    <hr class="section-divider" aria-hidden="true">
+
+    <!-- 3-Card Project Grid -->
+    <section class="projects-section" id="projects" aria-labelledby="projects-heading">
+      <div class="section-header">
+        <h2 class="section-title" id="projects-heading">Explore projects by discipline</h2>
+      </div>
+
+      <div class="cards-grid">
+        <a href="healthcare_ai.html" class="card">
+          <div class="card-bg" style="background-image: url('images/ai.png');"></div>
+          <div class="card-overlay"></div>
+          <div class="card-content">
+            <h3 class="card-title">Healthcare &amp; AI</h3>
+            <p class="card-subtitle">Product UI &amp; Visual Identity</p>
+          </div>
+        </a>
+
+        <a href="brand_systems.html" class="card">
+          <div class="card-bg" style="background-image: url('images/tee.png');"></div>
+          <div class="card-overlay"></div>
+          <div class="card-content">
+            <h3 class="card-title">Brand Systems</h3>
+            <p class="card-subtitle">Guidelines, Typography &amp; Color</p>
+          </div>
+        </a>
+
+        <a href="apparel_lifestyle.html" class="card">
+          <div class="card-bg" style="background-image: url('images/backpack.png');"></div>
+          <div class="card-overlay"></div>
+          <div class="card-content">
+            <h3 class="card-title">Apparel &amp; More</h3>
+            <p class="card-subtitle">Merchandise &amp; Physical Goods</p>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Bottom Contact CTA (Click Button to Reveal Email) -->
+    <section class="contact-section" aria-labelledby="contact-heading">
+      <h2 class="contact-heading" id="contact-heading">Let&rsquo;s build a meaningful experience together!</h2>
+      
+      <div class="bottom-contact-group">
+        <button type="button" class="get-in-touch-btn" id="bottomContactBtn" aria-expanded="false" aria-controls="bottomEmailBox">
+          Get in Touch
+        </button>
+
+        <div class="bottom-email-reveal" id="bottomEmailBox">
+          <a href="mailto:milanorth.info@gmail.com" class="email-link">milanorth.info@gmail.com</a>
+        </div>
+      </div>
+
+      <p class="response-note">
+        <em>Please allow up to 24 hours for an email response, as we may be in different time zones.</em>
+      </p>
+    </section>
+
   </main>
+
+  <!-- Minimal Footer -->
+  <footer class="site-footer">
+    <p class="copyright">&copy; 2026 Mila North Design. All rights reserved.</p>
+    <div class="social-links">
+      <a href="https://www.linkedin.com/in/mila-n-18ab0125a/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn">LinkedIn</a>
+    </div>
+  </footer>
 
   <script>
     const hamburger = document.getElementById('hamburger-btn');
     const navMenu = document.getElementById('navMenu');
-    const contactBtn = document.getElementById('contactBtn');
+    const navContactBtn = document.getElementById('navContactBtn');
     const profileDropdown = document.getElementById('profileDropdown');
+    const bottomContactBtn = document.getElementById('bottomContactBtn');
+    const bottomEmailBox = document.getElementById('bottomEmailBox');
 
     // Toggle Mobile Navigation
     hamburger.addEventListener('click', (e) => {
       e.stopPropagation();
-      navMenu.classList.toggle('active');
+      const isOpen = navMenu.classList.toggle('active');
+      hamburger.setAttribute('aria-expanded', isOpen);
     });
 
-    // Toggle Contacts Email Dropdown
-    contactBtn.addEventListener('click', (e) => {
+    // Toggle Top Navbar Contacts Dropdown
+    navContactBtn.addEventListener('click', (e) => {
       e.stopPropagation();
-      profileDropdown.classList.toggle('show');
+      const isOpen = profileDropdown.classList.toggle('show');
+      navContactBtn.setAttribute('aria-expanded', isOpen);
     });
 
-    // Close Dropdowns on Outside Click
+    // Toggle Bottom "Get in Touch" Email Reveal
+    bottomContactBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = bottomEmailBox.classList.toggle('show');
+      bottomContactBtn.setAttribute('aria-expanded', isOpen);
+    });
+
+    // Close Top Dropdowns on Outside Click
     document.addEventListener('click', (e) => {
-      if (!profileDropdown.contains(e.target) && e.target !== contactBtn) {
+      if (!profileDropdown.contains(e.target) && e.target !== navContactBtn) {
         profileDropdown.classList.remove('show');
+        navContactBtn.setAttribute('aria-expanded', 'false');
       }
       if (!navMenu.contains(e.target) && !hamburger.contains(e.target)) {
         navMenu.classList.remove('active');
+        hamburger.setAttribute('aria-expanded', 'false');
       }
     });
   </script>

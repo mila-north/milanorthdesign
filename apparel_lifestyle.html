@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apparel &amp; Lifestyle - MilaNorthDesign</title>
+  <link rel="stylesheet" href="styles/apparel_lifestyle.css">
+</head>
+<body>
+
+  <header class="top-header">
+    <a href="index.html" class="logo-btn" aria-label="Go to Home Page">
+      <img src="images/my_logo.png" alt="MilaNorthDesign Logo" class="logo-img">
+    </a>
+  </header>
+
+  <main class="page-container">
+    <h1 class="page-title">Apparel &amp; Lifestyle</h1>
+
+    <section class="cards-row">
+
+      <!-- Card 1: LUMEA -->
+      <article class="project-card" onclick="toggleCardOverlay(this)" role="button" tabindex="0" aria-expanded="false">
+        <div class="card-bg" style="background-image: url('images/rlumea icon.png');"></div>
+        <div class="card-overlay"></div>
+
+        <div class="card-content">
+          <h2 class="brand-title">LUMEA Swimwear</h2>
+        </div>
+
+        <div class="card-projects-overlay" onclick="event.stopPropagation()">
+          <div class="overlay-header">
+            <span class="overlay-brand-name">LUMEA</span>
+            <button type="button" class="close-overlay-btn" aria-label="Close projects" onclick="closeCardOverlay(this)">&times;</button>
+          </div>
+          <div class="overlay-links">
+            <a href="lumea.html" class="sub-button">Brand Concept</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 2: Amazon Yamasaki -->
+      <article class="project-card" onclick="toggleCardOverlay(this)" role="button" tabindex="0" aria-expanded="false">
+        <div class="card-bg" style="background-image: url('images/icon5.png');"></div>
+        <div class="card-overlay"></div>
+
+        <div class="card-content">
+          <h2 class="brand-title">Amazon Yamasaki</h2>
+        </div>
+
+        <div class="card-projects-overlay" onclick="event.stopPropagation()">
+          <div class="overlay-header">
+            <span class="overlay-brand-name">Yamasaki Academy jiu-jitsu</span>
+            <button type="button" class="close-overlay-btn" aria-label="Close projects" onclick="closeCardOverlay(this)">&times;</button>
+          </div>
+          <div class="overlay-links">
+            <a href="yam_amazon.html" class="sub-button">Lifestyle Branding</a>
+            <a href="birds.html" class="sub-button" style="display: none;">Birds</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 3: Apparel for Brand (Glen Echo & Jazve) -->
+      <article class="project-card" onclick="toggleCardOverlay(this)" role="button" tabindex="0" aria-expanded="false">
+        <div class="card-bg" style="background-image: url('images/icon6.png');"></div>
+        <div class="card-overlay"></div>
+
+        <div class="card-content">
+          <h2 class="brand-title">Apparel for Brand</h2>
+        </div>
+
+        <div class="card-projects-overlay" onclick="event.stopPropagation()">
+          <div class="overlay-header">
+            <span class="overlay-brand-name">Lifestyle Branding</span>
+            <button type="button" class="close-overlay-btn" aria-label="Close projects" onclick="closeCardOverlay(this)">&times;</button>
+          </div>
+          <div class="overlay-links">
+            <a href="glenecho.html" class="sub-button">Glen Echo Aquarium</a>
+            <a href="jazve.html" class="sub-button">Jazve Coffee</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 4: Paintings & Motion -->
+      <article class="project-card" onclick="toggleCardOverlay(this)" role="button" tabindex="0" aria-expanded="false">
+        <div class="card-bg" style="background-image: url('images/icon7.png');"></div>
+        <div class="card-overlay"></div>
+
+        <div class="card-content">
+          <h2 class="brand-title">Paintings &amp; Motion</h2>
+        </div>
+
+        <div class="card-projects-overlay" onclick="event.stopPropagation()">
+          <div class="overlay-header">
+            <span class="overlay-brand-name">Paintings &amp; Process</span>
+            <button type="button" class="close-overlay-btn" aria-label="Close projects" onclick="closeCardOverlay(this)">&times;</button>
+          </div>
+          <div class="overlay-links">
+            <a href="painting_display.html" class="sub-button">Painting</a>
+          </div>
+        </div>
+      </article>
+
+    </section>
+  </main>
+
+  <script>
+    function toggleCardOverlay(clickedCard) {
+      const allCards = document.querySelectorAll('.project-card');
+      const isAlreadyOpen = clickedCard.classList.contains('is-open');
+
+      allCards.forEach(card => {
+        card.classList.remove('is-open');
+        card.setAttribute('aria-expanded', 'false');
+      });
+
+      if (!isAlreadyOpen) {
+        clickedCard.classList.add('is-open');
+        clickedCard.setAttribute('aria-expanded', 'true');
+      }
+    }
+
+    function closeCardOverlay(closeBtn) {
+      const card = closeBtn.closest('.project-card');
+      card.classList.remove('is-open');
+      card.setAttribute('aria-expanded', 'false');
+    }
+
+    // Keyboard support (Enter / Space) for focused cards
+    document.querySelectorAll('.project-card').forEach(card => {
+      card.addEventListener('keydown', (event) => {
+        if (event.target === card && (event.key === 'Enter' || event.key === ' ')) {
+          event.preventDefault();
+          toggleCardOverlay(card);
+        }
+      });
+    });
+
+    // Close open overlay when clicking outside
+    document.addEventListener('click', (event) => {
+      if (!event.target.closest('.project-card')) {
+        document.querySelectorAll('.project-card.is-open').forEach(card => {
+          card.classList.remove('is-open');
+          card.setAttribute('aria-expanded', 'false');
+        });
+      }
+    });
+
+    // Close open overlay on Escape key
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        document.querySelectorAll('.project-card.is-open').forEach(card => {
+          card.classList.remove('is-open');
+          card.setAttribute('aria-expanded', 'false');
+        });
+      }
+    });
+  </script>
+
+</body>
+</html>
