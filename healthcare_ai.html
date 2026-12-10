@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Healthcare & AI - MilaNorthDesign</title>
-  <link rel="stylesheet" href="styles/healthcare_ai1.css">
+  <link rel="stylesheet" href="styles/healthcare_ai.css">
 </head>
 <body>
 
   <header class="top-header">
-    <a href="index.html" class="logo-btn" aria-label="Go to Home">
+    <a href="index.html" class="logo-btn" aria-label="Go to Home Page">
       <img src="images/my_logo.png" alt="MilaNorthDesign Logo" class="logo-img">
     </a>
   </header>
@@ -17,69 +17,119 @@
   <main class="page-container">
     <h1 class="page-title">Healthcare & AI</h1>
 
-    <section class="cards-grid">
+    <section class="cards-row">
 
-      <!-- CARD 1: AI Evolution Labs -->
-      <details class="card-wrapper">
-        <summary class="project-card">
-          <div class="card-bg" style="background-image: url('images/1.png');"></div>
-          <div class="card-overlay"></div>
-          <div class="card-content">
-            <div class="card-heading">
-              <span class="brand-title">AI Evolution Labs</span>
-              <span class="sub-text">Healthcare & AI Suite</span>
-            </div>
+      <!-- Card 1: AI Evolution Labs -->
+      <article class="project-card" onclick="toggleCardOverlay(this)" role="button" tabindex="0" aria-expanded="false">
+        <div class="card-bg" style="background-image: url('images/1.png');"></div>
+        <div class="card-overlay"></div>
+
+        <div class="card-content">
+          <div class="card-heading">
+            <span class="brand-title">AI Evolution Labs</span>
+            <span class="sub-text">Healthcare & AI Suite</span>
           </div>
-          <div class="chevron-icon" aria-hidden="true">▾</div>
-        </summary>
+        </div>
 
-        <!-- Yamasaki-style Dropdown Pill Buttons -->
-        <nav class="card-dropdown" aria-label="AI Evolution Labs Projects">
-          <a href="medical_platform.html" class="dropdown-item">UX Research</a>
-          <a href="med_fair.html" class="dropdown-item">Medical Fair</a>
-          <a href="landing_experience.html" class="dropdown-item">Landing Page</a>
-          <a href="ecosystem.html" class="dropdown-item">Brand Ecosystem</a>
-        </nav>
-      </details>
+        <div class="chevron-icon" aria-hidden="true"></div>
 
-      <!-- CARD 2: Foundation to Fight H-ABC -->
-      <details class="card-wrapper">
-        <summary class="project-card">
-          <div class="card-bg" style="background-image: url('images/habc_card.png');"></div>
-          <div class="card-overlay habc-overlay"></div>
-          <div class="card-content">
-            <div class="card-heading">
-              <span class="brand-title">Foundation to Fight H-ABC</span>
-              <span class="sub-text">Social Media Awareness</span>
-            </div>
+        <!-- 4 Projects Inside Card -->
+        <div class="card-projects-overlay" onclick="event.stopPropagation()">
+          <div class="overlay-header">
+            <span class="overlay-brand-name">AI Evolution Labs</span>
+            <button type="button" class="close-overlay-btn" aria-label="Close projects" onclick="closeCardOverlay(this)">&times;</button>
           </div>
-          <div class="chevron-icon" aria-hidden="true">▾</div>
-        </summary>
+          <nav class="overlay-links" aria-label="AI Evolution Labs Projects">
+            <a href="medical_platform.html" class="sub-button">UX Research</a>
+            <a href="med_fair.html" class="sub-button">Medical Fair</a>
+            <a href="landing_experience.html" class="sub-button">Landing Page</a>
+            <a href="ecosystem.html" class="sub-button">Brand Ecosystem</a>
+          </nav>
+        </div>
+      </article>
 
-        <!-- Yamasaki-style Dropdown Pill Button (Single Link) -->
-        <nav class="card-dropdown" aria-label="H-ABC Projects">
-          <a href="h_abc_posts.html" class="dropdown-item">Awareness Campaign</a>
-        </nav>
-      </details>
+      <!-- Card 2: Foundation to Fight H-ABC -->
+      <article class="project-card" onclick="toggleCardOverlay(this)" role="button" tabindex="0" aria-expanded="false">
+        <div class="card-bg" style="background-image: url('images/habc_card.png');"></div>
+        <div class="card-overlay"></div>
+
+        <div class="card-content">
+          <div class="card-heading">
+            <span class="brand-title">Foundation to Fight H-ABC</span>
+            <span class="sub-text">Social Media Awareness</span>
+          </div>
+        </div>
+
+        <div class="chevron-icon" aria-hidden="true"></div>
+
+        <!-- 2 Projects Inside Card -->
+        <div class="card-projects-overlay" onclick="event.stopPropagation()">
+          <div class="overlay-header">
+            <span class="overlay-brand-name">Foundation to Fight H-ABC</span>
+            <button type="button" class="close-overlay-btn" aria-label="Close projects" onclick="closeCardOverlay(this)">&times;</button>
+          </div>
+          <nav class="overlay-links" aria-label="H-ABC Projects">
+            <a href="habc_december_project.html" class="sub-button">December Campaign</a>
+            <a href="habc_november_project.html" class="sub-button">November Campaign</a>
+          </nav>
+        </div>
+      </article>
 
     </section>
   </main>
 
   <script>
-    // Exclusive accordion toggle: close one dropdown when opening another
-    document.addEventListener('DOMContentLoaded', () => {
-      const allDetails = document.querySelectorAll('.card-wrapper');
+    function toggleCardOverlay(clickedCard) {
+      const allCards = document.querySelectorAll('.project-card');
+      const isAlreadyOpen = clickedCard.classList.contains('is-open');
 
-      allDetails.forEach(details => {
-        details.addEventListener('toggle', () => {
-          if (details.open) {
-            allDetails.forEach(other => {
-              if (other !== details) other.open = false;
-            });
-          }
-        });
+      allCards.forEach(card => {
+        card.classList.remove('is-open');
+        card.setAttribute('aria-expanded', 'false');
+      });
+
+      if (!isAlreadyOpen) {
+        clickedCard.classList.add('is-open');
+        clickedCard.setAttribute('aria-expanded', 'true');
+      }
+    }
+
+    function closeCardOverlay(closeBtn) {
+      const card = closeBtn.closest('.project-card');
+      card.classList.remove('is-open');
+      card.setAttribute('aria-expanded', 'false');
+    }
+
+    // Keyboard support (Enter / Space) for focused cards
+    document.querySelectorAll('.project-card').forEach(card => {
+      card.addEventListener('keydown', (event) => {
+        if (event.target === card && (event.key === 'Enter' || event.key === ' ')) {
+          event.preventDefault();
+          toggleCardOverlay(card);
+        }
       });
     });
+
+    // Close open overlay when clicking outside
+    document.addEventListener('click', (event) => {
+      if (!event.target.closest('.project-card')) {
+        document.querySelectorAll('.project-card.is-open').forEach(card => {
+          card.classList.remove('is-open');
+          card.setAttribute('aria-expanded', 'false');
+        });
+      }
+    });
+
+    // Close open overlay on Escape key
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        document.querySelectorAll('.project-card.is-open').forEach(card => {
+          card.classList.remove('is-open');
+          card.setAttribute('aria-expanded', 'false');
+        });
+      }
+    });
   </script>
+
 </body>
 </html>

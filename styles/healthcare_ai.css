@@ -1,7 +1,7 @@
 /* ==========================================================================
    Base & Reset Styles
    ========================================================================== */
-* {
+*, *::before, *::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
@@ -64,12 +64,13 @@ body {
 }
 
 /* ==========================================================================
-   Grid Layout: 4 Cards Aligned in a Row (Desktop Base - 2160px Context)
+   Grid Layout: 2 Cards Aligned in a Row (Desktop Base)
    ========================================================================== */
 .cards-row {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 2.5rem;
+  max-width: 1400px;
   align-items: center;
 }
 
@@ -87,7 +88,10 @@ body {
   background-color: #06122b;
   display: flex;
   padding: 2.25rem;
-  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease, border-color 0.4s ease;
+  cursor: pointer;
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+              box-shadow 0.4s ease,
+              border-color 0.4s ease;
 }
 
 .card-bg {
@@ -111,9 +115,9 @@ body {
   width: 100%;
   height: 100%;
   background: linear-gradient(
-    to bottom, 
-    rgba(2, 8, 23, 0.85) 0%, 
-    rgba(2, 8, 23, 0.25) 50%, 
+    to bottom,
+    rgba(2, 8, 23, 0.85) 0%,
+    rgba(2, 8, 23, 0.25) 50%,
     transparent 100%
   );
   z-index: 2;
@@ -145,10 +149,20 @@ body {
   display: block;
   font-size: 0.95rem;
   font-weight: 500;
+  text-transform: none;
   opacity: 0.9;
 }
 
-/* Hover Interactions */
+.chevron-icon {
+  position: absolute;
+  bottom: 1.25rem;
+  right: 1.5rem;
+  z-index: 3;
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* Hover & Focus Interactions */
 .project-card:hover {
   transform: translateY(-8px) scale(1.02);
   box-shadow: 0 18px 40px rgba(59, 130, 246, 0.4);
@@ -157,6 +171,118 @@ body {
 
 .project-card:hover .card-bg {
   transform: scale(1.06);
+}
+
+.project-card.is-open {
+  transform: none;
+  border-color: rgba(59, 130, 246, 0.8);
+  box-shadow: 0 18px 45px rgba(59, 130, 246, 0.35);
+}
+
+.project-card:focus-visible,
+.sub-button:focus-visible,
+.close-overlay-btn:focus-visible,
+.logo-btn:focus-visible {
+  outline: 2px solid #60a5fa;
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   Inside Card Projects Overlay (Visible When Clicked)
+   ========================================================================== */
+.card-projects-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background: linear-gradient(145deg, rgba(10, 25, 58, 0.96) 0%, rgba(4, 12, 32, 0.98) 100%);
+  backdrop-filter: blur(12px);
+  padding: 1.5rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: scale(0.98);
+  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease;
+  cursor: default;
+}
+
+.project-card.is-open .card-projects-overlay {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: scale(1);
+}
+
+.overlay-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.overlay-brand-name {
+  font-size: 1rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.92);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-right: 0.5rem;
+}
+
+.close-overlay-btn {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  font-size: 1.15rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+}
+
+.close-overlay-btn:hover {
+  background: rgba(59, 130, 246, 0.35);
+  border-color: rgba(59, 130, 246, 0.8);
+  transform: scale(1.06);
+}
+
+.overlay-links {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.65rem;
+  padding-top: 0.75rem;
+}
+
+.sub-button {
+  display: block;
+  width: 100%;
+  padding: 0.7rem 1rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  text-decoration: none;
+  text-align: center;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+}
+
+.sub-button:hover {
+  background: rgba(59, 130, 246, 0.28);
+  border-color: rgba(96, 165, 250, 0.8);
+  transform: translateY(-2px);
 }
 
 /* ==========================================================================
@@ -175,27 +301,40 @@ body {
   }
 
   .cards-row {
-    gap: 1.5rem;
+    gap: 1.75rem;
   }
 
   .project-card {
-    padding: 1.5rem;
-  }
-
-  .card-heading {
-    font-size: 1.15rem;
+    padding: 1.75rem;
   }
 
   .brand-title {
-    font-size: 1.75rem;
+    font-size: 1.85rem;
   }
 
   .sub-text {
-    font-size: 0.85rem;
+    font-size: 0.9rem;
+  }
+
+  .card-projects-overlay {
+    padding: 1.25rem 1.4rem;
+  }
+
+  .overlay-brand-name {
+    font-size: 0.9rem;
+  }
+
+  .overlay-links {
+    gap: 0.55rem;
+  }
+
+  .sub-button {
+    padding: 0.55rem 0.85rem;
+    font-size: 0.88rem;
   }
 }
 
-/* iPad / Tablet View: Keeps 4 cards in a row with reduced sizing */
+/* iPad / Tablet View: Keeps 2 cards in a row with balanced sizing */
 @media (max-width: 1024px) {
   body {
     padding: 2rem 1.5rem;
@@ -215,29 +354,54 @@ body {
   }
 
   .cards-row {
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1rem;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
   }
 
   .project-card {
-    padding: 1rem;
-    border-radius: 12px;
-  }
-
-  .card-heading {
-    font-size: 0.85rem;
+    padding: 1.25rem;
+    border-radius: 16px;
   }
 
   .brand-title {
-    font-size: 1.25rem;
+    font-size: 1.5rem;
   }
 
   .sub-text {
-    font-size: 0.7rem;
+    font-size: 0.8rem;
+  }
+
+  .card-projects-overlay {
+    padding: 1rem 1.15rem;
+  }
+
+  .overlay-header {
+    padding-bottom: 0.5rem;
+  }
+
+  .overlay-brand-name {
+    font-size: 0.85rem;
+  }
+
+  .close-overlay-btn {
+    width: 26px;
+    height: 26px;
+    font-size: 1rem;
+  }
+
+  .overlay-links {
+    gap: 0.45rem;
+    padding-top: 0.5rem;
+  }
+
+  .sub-button {
+    padding: 0.45rem 0.75rem;
+    font-size: 0.82rem;
+    border-radius: 8px;
   }
 }
 
-/* Mobile Phone View: Structured as 2 cards per row (2-column layout) */
+/* Mobile Phone View: 1 card per row so 4 overlay buttons fit comfortably */
 @media (max-width: 768px) {
   body {
     padding: 1.5rem 1rem;
@@ -256,45 +420,40 @@ body {
     margin-bottom: 1.5rem;
   }
 
-  /* Exactly 2 cards per row as specified in the wireframe notes */
   .cards-row {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 0.85rem;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
   }
 
   .project-card {
-    padding: 0.85rem;
-    border-radius: 10px;
-  }
-
-  .card-heading {
-    font-size: 0.75rem;
-    line-height: 1.2;
+    aspect-ratio: auto;
+    min-height: 260px;
+    padding: 1.25rem;
+    border-radius: 14px;
   }
 
   .brand-title {
-    font-size: 1.1rem;
+    font-size: 1.5rem;
   }
 
   .sub-text {
-    font-size: 0.65rem;
-  }
-}
-
-@media (max-width: 420px) {
-  .cards-row {
-    gap: 0.65rem;
+    font-size: 0.85rem;
   }
 
-  .project-card {
-    padding: 0.65rem;
+  .card-projects-overlay {
+    padding: 1rem 1.15rem;
   }
 
-  .card-heading {
-    font-size: 0.68rem;
+  .overlay-brand-name {
+    font-size: 0.9rem;
   }
 
-  .brand-title {
-    font-size: 0.95rem;
+  .overlay-links {
+    gap: 0.5rem;
+  }
+
+  .sub-button {
+    padding: 0.65rem 1rem;
+    font-size: 0.9rem;
   }
 }
