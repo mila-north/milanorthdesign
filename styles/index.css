@@ -286,10 +286,6 @@ h1, h2, h3, .eyebrow-name {
   color: #cbd5e1;
 }
 
-.indent-text {
-  padding-left: 0.5rem;
-}
-
 /* Bio Narrative */
 .bio-section {
   display: flex;
@@ -681,10 +677,6 @@ h1, h2, h3, .eyebrow-name {
 
   .background-info {
     font-size: 1.05rem;
-  }
-
-  .indent-text {
-    padding-left: 0;
   }
 
   .bio-section {

@@ -28,22 +28,20 @@
       <span class="menu-text">Menu</span>
     </button>
 
-    <div class="nav-container">
-      <nav class="nav-menu" id="navMenu" aria-label="Primary Navigation">
-        <a href="design_approach.html" class="nav-btn">Design Approach</a>
-        <a href="testimonials.html" class="nav-btn">Testimonials</a>
-        
-        <div class="nav-contact-group">
-          <button type="button" class="nav-btn contact-nav-btn" id="navContactBtn" aria-expanded="false" aria-controls="profileDropdown">
-            Contacts
-          </button>
+    <nav class="nav-menu" id="navMenu" aria-label="Primary Navigation">
+      <a href="design_approach.html" class="nav-btn">Design Approach</a>
+      <a href="testimonials.html" class="nav-btn">Testimonials</a>
+      
+      <div class="nav-contact-group">
+        <button type="button" class="nav-btn contact-nav-btn" id="navContactBtn" aria-expanded="false" aria-controls="profileDropdown">
+          Contacts
+        </button>
 
-          <div class="profile-dropdown" id="profileDropdown">
-            <a href="mailto:milanorth.info@gmail.com" class="email-text">milanorth.info@gmail.com</a>
-          </div>
+        <div class="profile-dropdown" id="profileDropdown">
+          <a href="mailto:milanorth.info@gmail.com" class="email-text">milanorth.info@gmail.com</a>
         </div>
-      </nav>
-    </div>
+      </div>
+    </nav>
   </header>
 
   <main class="main-container">
@@ -69,8 +67,8 @@
           </p>
 
           <div class="background-info">
-            <p><strong class="highlight-blue">Background:</strong> Fine Arts School (Moscow, Russia)</p>
-            <p class="indent-text">Master's in Psychology</p>
+            <p><strong class="highlight-blue">Fine Arts School</strong></p>
+            <p>Master's in Psychology</p>
           </div>
         </div>
       </div>
@@ -149,7 +147,7 @@
       </div>
 
       <p class="response-note">
-        <em>Please allow up to 24 hours for an email response, as we may be in different time zones.</em>
+        <em>I respond to all inquiries within one business day.</em>
       </p>
     </section>
 
@@ -185,14 +183,14 @@
       navContactBtn.setAttribute('aria-expanded', isOpen);
     });
 
-    // Toggle Bottom "Get in Touch" Email Reveal
+    // Toggle Bottom "Get in Touch" Email Reveal (Click opens, click again closes)
     bottomContactBtn.addEventListener('click', (e) => {
       e.stopPropagation();
       const isOpen = bottomEmailBox.classList.toggle('show');
       bottomContactBtn.setAttribute('aria-expanded', isOpen);
     });
 
-    // Close Top Dropdowns on Outside Click
+    // Close Menus on Outside Click
     document.addEventListener('click', (e) => {
       if (!profileDropdown.contains(e.target) && e.target !== navContactBtn) {
         profileDropdown.classList.remove('show');
@@ -201,6 +199,22 @@
       if (!navMenu.contains(e.target) && !hamburger.contains(e.target)) {
         navMenu.classList.remove('active');
         hamburger.setAttribute('aria-expanded', 'false');
+      }
+      if (!bottomEmailBox.contains(e.target) && e.target !== bottomContactBtn) {
+        bottomEmailBox.classList.remove('show');
+        bottomContactBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    // Close Menus on Escape Key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        profileDropdown.classList.remove('show');
+        navContactBtn.setAttribute('aria-expanded', 'false');
+        navMenu.classList.remove('active');
+        hamburger.setAttribute('aria-expanded', 'false');
+        bottomEmailBox.classList.remove('show');
+        bottomContactBtn.setAttribute('aria-expanded', 'false');
       }
     });
   </script>
