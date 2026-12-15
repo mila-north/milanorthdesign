@@ -117,6 +117,10 @@ h1, h2, h3, .eyebrow-name {
   white-space: nowrap;
 }
 
+.nav-btn.is-hidden {
+  display: none;
+}
+
 .nav-btn:hover,
 .nav-btn:focus-visible {
   transform: translateY(-2px);
